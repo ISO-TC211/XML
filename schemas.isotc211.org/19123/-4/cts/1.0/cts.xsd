@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    targetNamespace="http://standards.iso.org/iso/19123/-4/cts/1.0"
-    xmlns:cts="http://standards.iso.org/iso/19123/-4/cts/1.0"
-    xmlns:cis="http://www.opengis.net/cis/1.1/gml" elementFormDefault="qualified"
+    targetNamespace="https://schemas.isotc211.org/19123/-4/cts/1.0"
+    xmlns:cts="https://schemas.isotc211.org/19123/-4/cts/1.0"
+    xmlns:cis="https://schemas.isotc211.org/schemas/19123/-2/cis/1.2" elementFormDefault="qualified"
     attributeFormDefault="unqualified">
-    
-    <xs:import namespace="http://www.opengis.net/cis/1.1/gml" schemaLocation="https://schemas.isotc211.org/schemas/19123/-2/cis/1.2/coverage.xsd"/>
-    
+    <xs:import namespace="https://schemas.isotc211.org/schemas/19123/-2/cis/1.2"
+        schemaLocation="https://schemas.isotc211.org/19123/-2/cis/1.2/coverage.xsd"/>
     <xs:element name="AlignedTiling">
         <xs:complexType>
             <xs:choice>
@@ -15,7 +14,6 @@
             </xs:choice>
         </xs:complexType>
     </xs:element>
-    
     <xs:element name="Non-alignedTiling">
         <xs:complexType>
             <xs:sequence>
@@ -23,7 +21,6 @@
             </xs:sequence>
         </xs:complexType>
     </xs:element>
-    
     <xs:complexType name="AbstractTilingType" abstract="true">
         <xs:sequence>
             <xs:element name="origin">
@@ -53,7 +50,6 @@
         <xs:attribute name="uomLabel" type="xs:string" use="required"/>
         <xs:attribute name="srsName" type="xs:anyURI" use="required"/>
     </xs:complexType>
-    
     <xs:complexType name="TilingAxisType">
         <xs:sequence>
             <xs:choice>
@@ -63,7 +59,6 @@
             <xs:element ref="cts:Padding" minOccurs="0" maxOccurs="2"/>
         </xs:sequence>
     </xs:complexType>
-    
     <xs:complexType name="RegularTilingType">
         <xs:complexContent>
             <xs:extension base="cts:AbstractTilingType">
@@ -73,7 +68,6 @@
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
-    
     <xs:complexType name="IrregularTilingType">
         <xs:complexContent>
             <xs:extension base="cts:AbstractTilingType">
@@ -83,19 +77,16 @@
             </xs:extension>
         </xs:complexContent>
     </xs:complexType>
-    
     <xs:complexType name="EnumeratedTilingType">
-        <xs:sequence>
-            <xs:element name="tilingBoundary" type="cis:EnvelopeByAxisType"/>
-            <xs:element name="HyperrectangularTile" type="cts:HyperrectangularTileType"
-                maxOccurs="unbounded"/>
-        </xs:sequence>
-        <xs:attribute name="srsDimension" type="xs:integer" use="required"/>
-        <xs:attribute name="axisLabels" type="xs:string" use="required"/>
-        <xs:attribute name="uomLabel" type="xs:string" use="required"/>
-        <xs:attribute name="srsName" type="xs:anyURI" use="required"/>
+        <xs:complexContent>
+            <xs:extension base="cts:AbstractTilingType">
+                <xs:sequence>
+                    <xs:element name="HyperrectangularTile" type="cts:HyperrectangularTileType"
+                        maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
     </xs:complexType>
-    
     <xs:complexType name="RegularTilingAxisType">
         <xs:attribute name="axisLabel" type="xs:string" use="required"/>
         <xs:attribute name="lowerBound" type="xs:string" use="required"/>
@@ -103,7 +94,6 @@
         <xs:attribute name="uomLabel" type="xs:string" use="required"/>
         <xs:attribute name="span" type="xs:string" use="required"/>
     </xs:complexType>
-    
     <xs:complexType name="IrregularTilingAxisType">
         <xs:simpleContent>
             <xs:extension base="xs:string">
@@ -114,7 +104,6 @@
             </xs:extension>
         </xs:simpleContent>
     </xs:complexType>
-    
     <xs:element name="Padding">
         <xs:complexType>
             <xs:simpleContent>
@@ -124,12 +113,10 @@
             </xs:simpleContent>
         </xs:complexType>
     </xs:element>
-    
     <xs:complexType name="HyperrectangularTileType">
         <xs:sequence>
             <xs:element name="tileBoundary" type="cis:EnvelopeByAxisType"/>
         </xs:sequence>
         <xs:attribute name="identifier" type="xs:string" use="required"/>
     </xs:complexType>
-    
 </xs:schema>
